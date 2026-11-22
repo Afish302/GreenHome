@@ -40,12 +40,12 @@ export default function Register() {
   // Supabase doesn't send an error for an existing email (it hides which emails are registered).
   // It sends back a user with no identities instead, so we check for that.
   if (data.user && data.user.identities?.length === 0) {
-    setError('An account with this email already exists. Please log in instead.');
+    navigate('/login', { replace: true, state: { email: formData.email, notice: 'You already have an account. Please log in.' } });
     return;
   }
   setEmailSent(true); // Confirm email is ON: user must click the email link first
   };
-  
+
   if (emailSent) {
       return <p className="p-8 text-center">Check your email ({formData.email}) and click the link to activate your account, then sign in.</p>;
     }
